@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bingo Ordtrekker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+
+    #wordDisplay {
+      font-size: 52px;
+      font-weight: bold;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(135deg, #fde68a, #fb923c);
+      border-radius: 20px;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+
+    .secondary {
+      background: #e2e8f0;
+    }
+
+
+    .controls {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+
+    #pickedList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+
+    .tag {
+      background: #e5e7eb;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+<h1>Bingo Ordtrekker</h1>
+
+
+<div class="card">
+  <div id="wordDisplay">Klar?</div>
+
+
+  <div class="controls">
+    <button class="primary" onclick="pickWord()">Trekk ord</button>
+    <button class="secondary" onclick="resetGame()">Nullstill</button>
+    <div style="margin-top:10px;">
+      Ord igjen: <span id="remaining">0</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <h2>Trukne ord</h2>
+  <div id="pickedList"></div>
+</div>
+
+
+<script>
+const words = [
+  "Nasjonaldag",
+  "Nasjonalsang",
+  "grunnlov",
+  "Eidsvoll",
+  "Flagg",
+  "Barnetog",
+  "Gå i tog",
+  "Fane",
+  "Bunad",
+  "Korps",
+  "Russ",
+  "Russekort",
+  "Potetløp",
+  "sekkeløp",
+  "karusell",
+  "ballong",
+  "pølse",
+  "Kake",
+  "vaffel",
+  "Is",
+  "Sløyfe",
+  "tale",
+  "konge",
+  "dronning",
+  "slottet"
+];
+
+
+let remaining = [...words];
+let picked = [];
+
+
+const display = document.getElementById("wordDisplay");
+const remainingEl = document.getElementById("remaining");
+const pickedList = document.getElementById("pickedList");
+
+
+function updateUI() {
+  remainingEl.textContent = remaining.length;
+  pickedList.innerHTML = picked.map(w => `<div class="tag">${w}</div>`).join("");
+}
+
+
+function pickWord() {
+  if (remaining.length === 0) {
+    display.textContent = "Alle ordene er trukket!";
+    return;
+  }
+
+
+  let counter = 0;
+  const spinTime = 2500;
+  const intervalTime = 80;
+
+
+  const interval = setInterval(() => {
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+    display.textContent = remaining[randomIndex];
+    counter += intervalTime;
+
+
+    if (counter >= spinTime) {
+      clearInterval(interval);
+
+
+      const finalIndex = Math.floor(Math.random() * remaining.length);
+      const word = remaining.splice(finalIndex, 1)[0];
+
+
+      picked.push(word);
+      display.textContent = word;
+
+
+      updateUI();
+    }
+  }, intervalTime);
+}
+
+
+function resetGame() {
+  remaining = [...words];
+  picked = [];
+  display.textContent = "Klar?";
+  updateUI();
+}
+
+
+updateUI();
+</script>
+
+
+</body>
+</html>
